@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我亲爱的朋友们 💖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 8s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+            10%  { opacity: 0.8; }
+            50%  { opacity: 0.6; }
+            90%  { opacity: 0.2; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 30px 40px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header .icon {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Friend cards */
+        .friends {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0 40px;
+        }
+
+        @media (max-width: 600px) {
+            .friends { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2em; }
+        }
+
+        .friend-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease-out both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .friend-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .friend-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+
+        .friend-card:nth-child(1) { animation-delay: 0.3s; }
+        .friend-card:nth-child(2) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .friend-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+        }
+
+        .friend-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            background: linear-gradient(135deg, #ffe0e6, #ffd1d8);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+        }
+
+        .friend-card:nth-child(2) .friend-avatar {
+            background: linear-gradient(135deg, #e0f0ff, #d1e8ff);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .friend-card h2 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .friend-card:nth-child(2) h2 {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .friend-card .role {
+            font-size: 0.95em;
+            color: #999;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .friend-card .message {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #555;
+            text-align: left;
+        }
+
+        .friend-card .message p { margin-bottom: 10px; }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .quality-tag {
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .quality-tag:hover { transform: scale(1.1); }
+
+        .friend-card:nth-child(2) .quality-tag {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        /* Together section */
+        .together {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 50px 30px;
+            margin: 20px 0 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .together .hearts-icon {
+            font-size: 50px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.2); }
+        }
+
+        .together h2 {
+            font-size: 2em;
+            margin: 15px 0;
+            color: #764ba2;
+        }
+
+        .together p {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 2;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Memories */
+        .memories {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 50px 30px;
+            margin: 20px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 1s ease-out 1.1s both;
+        }
+
+        .memories h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 25px;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .memories-grid { grid-template-columns: 1fr; }
+        }
+
+        .memory-item {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            border-radius: 16px;
+            padding: 25px 15px;
+            transition: transform 0.3s;
+            cursor: default;
+        }
+
+        .memory-item:hover { transform: scale(1.05); }
+
+        .memory-item .emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .memory-item p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95em;
+            animation: fadeInUp 1s ease-out 1.3s both;
+        }
+
+        /* Surprise button */
+        .surprise-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+            transition: all 0.3s;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.5);
+        }
+
+        .surprise-btn:active { transform: translateY(0); }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0%   { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Toast message */
+        .toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            z-index: 200;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: toastIn 0.5s ease-out, toastOut 0.5s ease-in 2.5s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; }
+            to   { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <span class="icon">💝</span>
+            <h1>我亲爱的朋友们</h1>
+            <p class="subtitle">✨ 遇见你们，是我最美好的幸运 ✨</p>
+        </div>
+
+        <!-- Friend cards -->
+        <div class="friends">
+            <!-- 傻逼李响 -->
+            <div class="friend-card">
+                <div class="friend-avatar">🤡</div>
+                <h2>傻逼李响</h2>
+                <p class="role">💩 大傻逼 · 好兄弟</p>
+                <div class="message">
+                    <p>李响，你是我见过最傻逼的人，没有之一。但正因为你的傻逼，才让我们的生活充满了欢乐和意外的惊喜。</p>
+                    <p>虽然你总是干些让人哭笑不得的蠢事，但不可否认，你是我最珍视的朋友。傻归傻，兄弟情谊是真的！</p>
+                </div>
+                <div class="qualities">
+                    <span class="quality-tag">傻得可爱</span>
+                    <span class="quality-tag">讲义气</span>
+                    <span class="quality-tag">没脑子</span>
+                    <span class="quality-tag">开心果</span>
+                    <span class="quality-tag">坑队友</span>
+                </div>
+            </div>
+
+            <!-- 响李 -->
+            <div class="friend-card">
+                <div class="friend-avatar">🐒</div>
+                <h2>响李</h2>
+                <p class="role">🤪 大冤种 · 死党</p>
+                <div class="message">
+                    <p>响李，你和李响那个傻逼简直是天生一对的冤家。你的存在让这个世界多了几分色彩和混乱。</p>
+                    <p>虽然你也经常跟着犯傻，但这就是你最真实可爱的样子。感谢你一直陪伴在我身边，我们的情谊永远不会变！</p>
+                </div>
+                <div class="qualities">
+                    <span class="quality-tag">跟着犯傻</span>
+                    <span class="quality-tag">冤大头</span>
+                    <span class="quality-tag">真性情</span>
+                    <span class="quality-tag">不离不弃</span>
+                    <span class="quality-tag">嘴硬心软</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Together section -->
+        <div class="together">
+            <div class="hearts-icon">💕</div>
+            <h2>我们的友谊</h2>
+            <p>
+                友谊是一颗常青树，浇灌它的是源自心田的清泉。<br>
+                感谢傻逼李响和响李出现在我的生命里，<br>
+                你们让每一天都充满了乐子和笑料。<br>
+                愿我们的友谊天长地久，相爱相杀！🌈
+            </p>
+            <button class="surprise-btn" onclick="showLove()">💌 点击这里，有惊喜哦 💌</button>
+        </div>
+
+        <!-- Sweet memories -->
+        <div class="memories">
+            <h2>🍀 美好的回忆 🍀</h2>
+            <div class="memories-grid">
+                <div class="memory-item">
+                    <span class="emoji">😂</span>
+                    <p>那些一起笑到肚子疼的瞬间</p>
+                </div>
+                <div class="memory-item">
+                    <span class="emoji">🤝</span>
+                    <p>困难时彼此坚定的支持</p>
+                </div>
+                <div class="memory-item">
+                    <span class="emoji">🌟</span>
+                    <p>深夜畅谈人生的那些夜晚</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>💩 献给那两个傻逼 —— 傻逼李响 & 响李 💩</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">有你们在，真好 ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== Floating hearts background =====
+        const heartsBg = document.getElementById('heartsBg');
+        const heartEmojis = ['💕', '💖', '💗', '💝', '💓', '❤️', '💛', '💚', '💙', '💜', '✨', '🌟', '🩷'];
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.className = 'heart-float';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (6 + Math.random() * 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (16 + Math.random() * 30) + 'px';
+            heartsBg.appendChild(heart);
+
+            const duration = parseFloat(heart.style.animationDuration) * 1000;
+            const delay = parseFloat(heart.style.animationDelay) * 1000;
+            setTimeout(function() { heart.remove(); }, duration + delay);
+        }
+
+        setInterval(createHeart, 800);
+        for (var i = 0; i < 10; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+
+        // ===== Surprise button =====
+        function showLove() {
+            // Confetti burst
+            var confettiEmojis = ['🎉', '🎊', '💖', '✨', '🌟', '💕', '🎀', '💝', '🩷', '💗'];
+            for (var i = 0; i < 60; i++) {
+                var confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = -(Math.random() * 20) + 'px';
+                confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+                confetti.style.animationDelay = Math.random() * 1.5 + 's';
+                confetti.style.fontSize = (20 + Math.random() * 30) + 'px';
+                document.body.appendChild(confetti);
+                setTimeout(function() { confetti.remove(); }, 5000);
+            }
+
+            // Random toast message
+            var messages = [
+                '你是最棒的！🌟',
+                '友谊万岁！💖',
+                '永远的好朋友！🤗',
+                '感谢有你！🙏',
+                '爱你哟！💝',
+                '一起走花路吧！🌺',
+                '最好的兄弟！👊',
+                '永远支持你！💪'
+            ];
+            var msg = messages[Math.floor(Math.random() * messages.length)];
+            var toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3200);
+        }
+
+        // Pulse animation on button after load
+        setTimeout(function() {
+            var btn = document.querySelector('.surprise-btn');
+            if (btn) {
+                btn.style.animation = 'pulse 1.5s ease-in-out 3';
+                setTimeout(function() { btn.style.animation = ''; }, 4500);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
